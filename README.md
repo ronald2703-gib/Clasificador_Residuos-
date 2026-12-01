@@ -6,11 +6,11 @@ indicando dónde depositar cada residuo según la Resolución 2184 de Colombia.
 ## Integrantes
 | Rol | Nombre |
 |---|---|
-| Arquitecto Backend y FastAPI | Por definir |
-| Especialista IA y Visión Artificial | Por definir |
-| Desarrollador Frontend Django | Por definir |
-| Especialista Interfaz de Cámara y UX | Por definir |
-| DevOps, QA y Documentación | Por definir |
+| Arquitecto Backend y FastAPI | Natalia |
+| Especialista IA y Visión Artificial | Juanpalo |
+| Desarrollador Frontend Django | Sebastián |
+| Especialista Interfaz de Cámara y UX | Mael |
+| DevOps, QA y Documentación | Ronald Luna |
 
 ## Despliegue
 - Frontend (Vercel): pendiente
