@@ -1,4 +1,25 @@
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class ClassificationResult(BaseModel):
+    material: str = Field(..., description="Material detectado por el modelo")
+    bin_color: str = Field(..., description="Color de caneca según Resolución 2184")
+    recyclable: bool = Field(..., description="Indica si el residuo es aprovechable")
+    confidence: float = Field(..., ge=0.0, le=1.0, description="Nivel de confianza (0 a 1)")
+    instruction: str | None = Field(default=None, description="Instrucción de disposición del residuo")
+
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "material": "green-glass",
+                "bin_color": "Blanca",
+                "recyclable": True,
+                "confidence": 0.91,
+                "instruction": "Verifica que el vidrio esté limpio y seco y llévalo a la caneca blanca.",
+            }
+        }
+    )
 
 
 class ClassificationResult(BaseModel):
