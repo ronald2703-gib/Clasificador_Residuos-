@@ -1,0 +1,305 @@
+
+{% load static %}
+
+<section
+    id="result-section"
+    class="result-section"
+    aria-labelledby="result-title"
+    hidden
+>
+
+    <!-- ENCABEZADO DE RESULTADOS -->
+    <div class="result-heading">
+
+        <span class="section-label">
+            ANÁLISIS INTELIGENTE
+        </span>
+
+        <h2 id="result-title">
+            Conoce el destino de tu residuo.
+        </h2>
+
+        <p>
+            Nuestro sistema identificó el material y generó
+            una recomendación para su correcta disposición.
+        </p>
+
+    </div>
+
+
+    <!-- ESTADO DE PROCESAMIENTO -->
+    <div
+        id="result-status"
+        class="result-message result-message--loading"
+        role="status"
+        aria-live="polite"
+        hidden
+    >
+
+        <span
+            class="result-spinner"
+            aria-hidden="true"
+        ></span>
+
+        <span id="result-status-text">
+            Analizando residuo...
+        </span>
+
+    </div>
+
+
+    <!-- MENSAJE DE ERROR -->
+    <div
+        id="result-error"
+        class="result-message result-message--error"
+        role="alert"
+        hidden
+    >
+
+        <strong>
+            No se pudo completar el análisis
+        </strong>
+
+        <p id="result-error-text">
+            Inténtalo nuevamente.
+        </p>
+
+    </div>
+
+
+    <!-- ESTADO INICIAL -->
+    <div
+        id="result-empty"
+        class="result-empty"
+    >
+
+        <div
+            class="result-empty__icon"
+            aria-hidden="true"
+        >
+            ♻
+        </div>
+
+        <h3>
+            Esperando clasificación
+        </h3>
+
+        <p>
+            Cuando analices un residuo, aquí encontrarás
+            su identificación y las recomendaciones
+            para depositarlo correctamente.
+        </p>
+
+    </div>
+
+
+    <!-- TARJETA PRINCIPAL DE RESULTADOS -->
+    <article
+        id="result-card"
+        class="result-card"
+        aria-live="polite"
+        hidden
+    >
+
+        <!-- BARRA SUPERIOR -->
+        <div class="result-card__topline">
+
+            <div class="result-card__topline-info">
+
+                <span
+                    class="result-card__topline-dot"
+                    aria-hidden="true"
+                ></span>
+
+                <span>
+                    ANÁLISIS COMPLETADO
+                </span>
+
+            </div>
+
+            <span class="result-card__topline-tag">
+                CLASIFICACIÓN IA
+            </span>
+
+        </div>
+
+
+        <!-- MATERIAL IDENTIFICADO -->
+        <header class="result-card__header">
+
+            <div
+                class="result-material-icon"
+                aria-hidden="true"
+            >
+                ♻
+            </div>
+
+            <div class="result-card__material">
+
+                <span class="result-card__label">
+                    MATERIAL IDENTIFICADO
+                </span>
+
+                <h3 id="result-material">
+                    Material identificado
+                </h3>
+
+                <p id="result-material-key"></p>
+
+            </div>
+
+            <span
+                id="result-recyclable"
+                class="result-badge"
+            ></span>
+
+        </header>
+
+
+        <!-- INFORMACIÓN DE CLASIFICACIÓN -->
+        <div class="result-card__grid">
+
+
+            <!-- CANECA RECOMENDADA -->
+            <div
+                id="result-bin"
+                class="result-bin result-bin--default"
+            >
+
+                <!-- ILUSTRACIÓN DE LA CANECA -->
+                <div
+                    id="result-bin-visual"
+                    class="result-bin__visual"
+                    hidden
+                >
+
+                    <img
+                        id="result-bin-image"
+                        src="{% static 'web/img/bins/caneca-blanca.png' %}"
+                        data-blanca="{% static 'web/img/bins/caneca-blanca.png' %}"
+                        data-verde="{% static 'web/img/bins/caneca-verde.png' %}"
+                        data-negra="{% static 'web/img/bins/caneca-negra.png' %}"
+                        alt="Ilustración de la caneca recomendada"
+                        decoding="async"
+                    >
+
+                </div>
+
+
+                <!-- INFORMACIÓN DE LA CANECA -->
+                <div class="result-bin__content">
+
+                    <span class="result-bin__label">
+                        CANECA RECOMENDADA
+                    </span>
+
+                    <h4 id="result-bin-name">
+                        Caneca
+                    </h4>
+
+                    <p id="result-bin-description">
+                        Aquí aparecerá la descripción de la caneca.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- NIVEL DE CONFIANZA -->
+            <div class="result-confidence-panel">
+
+                <div class="result-confidence__top">
+
+                    <div>
+
+                        <span class="result-confidence__label">
+                            PRECISIÓN DE LA PREDICCIÓN
+                        </span>
+
+                        <p>
+                            Confianza del modelo
+                        </p>
+
+                    </div>
+
+                    <span
+                        class="result-confidence__icon"
+                        aria-hidden="true"
+                    >
+                        ◉
+                    </span>
+
+                </div>
+
+
+                <div class="result-confidence__heading">
+
+                    <strong id="result-confidence">
+                        0 %
+                    </strong>
+
+                    <span>
+                        Confianza estimada
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="result-progress"
+                    class="result-progress"
+                    role="progressbar"
+                    aria-label="Confianza de la clasificación"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                >
+
+                    <div
+                        id="result-progress-bar"
+                        class="result-progress__bar"
+                    ></div>
+
+                </div>
+
+
+                <p class="result-confidence__note">
+                    Valor proporcionado por el modelo
+                    de inteligencia artificial.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- RECOMENDACIÓN DE DISPOSICIÓN -->
+        <div class="result-instruction">
+
+            <div
+                class="result-instruction__icon"
+                aria-hidden="true"
+            >
+                ✓
+            </div>
+
+
+            <div class="result-instruction__content">
+
+                <span class="result-instruction__label">
+                    RECOMENDACIÓN DE DISPOSICIÓN
+                </span>
+
+                <p id="result-instruction">
+                    Aquí aparecerá la instrucción
+                    para disponer este residuo.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+</section>
