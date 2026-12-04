@@ -15,7 +15,14 @@ else:
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", ".vercel.app"]
 BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8001").rstrip("/")
 
-INSTALLED_APPS = ["web"]
+INSTALLED_APPS = [
+    "django.contrib.staticfiles",
+    "web",
+]
+
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.middleware.common.CommonMiddleware",
