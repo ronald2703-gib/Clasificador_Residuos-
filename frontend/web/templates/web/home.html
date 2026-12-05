@@ -12,6 +12,12 @@
     >
     <meta name="theme-color" content="#14281D">
 
+    <link
+    rel="icon"
+    type="image/svg+xml"
+    href="{% static 'web/img/favicon.svg' %}"
+>
+
     <title>Ecofiltro | Clasificación inteligente de residuos</title>
 
     <!-- Tipografía -->
@@ -451,25 +457,36 @@
 
                     <div class="camera-actions">
 
-                        <button
-                            type="button"
-                            id="btn-analizar"
-                            class="camera-button"
-                            disabled
-                        >
-                            <span aria-hidden="true">♻</span>
-                            Analizar residuo
-                            <span aria-hidden="true">→</span>
-                        </button>
+                <div class="camera-actions__buttons">
 
-                        <p>
-                            El análisis comenzará cuando presiones el botón.
-                        </p>
+                    <button
+                        type="button"
+                        id="btn-analizar"
+                        class="camera-button"
+                        disabled
+                    >
+                        <span aria-hidden="true">♻</span>
+                        Analizar residuo
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btn-ver-resultados"
+                        class="camera-button camera-button--secondary"
+                    >
+                        Ver resultados
+                    </button>
+
+                </div>
+
+                <p>
+                    El análisis comenzará cuando presiones el botón.
+                </p>
 
                     </div>
 
                 </div>
-
 
                 <!-- PANEL LATERAL DE INSTRUCCIONES -->
                 <aside class="camera-guide">
@@ -600,11 +617,25 @@
     // Mostrar el apartado de resultados cuando comienza el análisis.
     document.addEventListener("DOMContentLoaded", () => {
         const analyzeButton = document.getElementById("btn-analizar");
+        const viewResultsButton = document.getElementById("btn-ver-resultados");
         const resultSection = document.getElementById("result-section");
 
+        // Mostrar resultados al presionar Analizar residuo.
         if (analyzeButton && resultSection) {
             analyzeButton.addEventListener("click", () => {
                 resultSection.hidden = false;
+            });
+        }
+
+        // Mostrar resultados al presionar Ver resultados.
+        if (viewResultsButton && resultSection) {
+            viewResultsButton.addEventListener("click", () => {
+                resultSection.hidden = false;
+
+                resultSection.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
             });
         }
     });
