@@ -3,16 +3,28 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Vercel define la variable VERCEL automáticamente.
+# Vercel y Railway definen sus propias variables automáticamente.
 ON_VERCEL = "VERCEL" in os.environ
-DEBUG = not ON_VERCEL
+ON_RAILWAY = any(nombre.startswith("RAILWAY_") for nombre in os.environ)
+EN_PRODUCCION = ON_VERCEL or ON_RAILWAY
 
-if ON_VERCEL:
+DEBUG = not EN_PRODUCCION
+
+if EN_PRODUCCION:
     SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 else:
     SECRET_KEY = "clave-solo-para-desarrollo-local"
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", ".vercel.app"]
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    ".vercel.app",
+    ".railway.app",
+]
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.railway.app",
+    "https://*.vercel.app",
+]
 BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8001").rstrip("/")
 
 INSTALLED_APPS = [
@@ -23,8 +35,12 @@ INSTALLED_APPS = [
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# WhiteNoise sirve los archivos estáticos cuando corre en Railway.
+WHITENOISE_USE_FINDERS = True
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.middleware.common.CommonMiddleware",
 ]
 ROOT_URLCONF = "config.urls"
