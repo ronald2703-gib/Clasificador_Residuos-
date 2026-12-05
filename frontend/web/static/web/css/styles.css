@@ -1446,8 +1446,13 @@ a {
         font-size: 1.9rem;
     }
 
+    .result-card__header {
+        flex-wrap: wrap;
+    }
+
     .result-card__material {
-        flex-basis: calc(100% - 80px);
+        flex: 1 1 calc(100% - 80px);
+        min-width: 0;
     }
 
     .result-badge {
