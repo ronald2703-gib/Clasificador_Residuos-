@@ -1672,7 +1672,7 @@ a {
     }
 
     .camera-layout {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-columns: 1fr;
         gap: 16px;
     }
 
@@ -1687,6 +1687,21 @@ a {
 
     .camera-frame {
         aspect-ratio: 4 / 3;
+    }
+
+    .camera-actions,
+    .camera-actions__buttons {
+        width: 100%;
+    }
+
+    .camera-actions__buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .camera-button {
+        width: 100%;
+        min-width: 0;
     }
 
     .camera-guide {
