@@ -654,17 +654,23 @@ a {
 
 .camera-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.65fr) minmax(275px, 0.75fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
     align-items: stretch;
-    gap: 1.3rem;
+    width: 100%;
 }
 
 .camera-panel,
 .camera-guide {
+    width: 100%;
     min-width: 0;
+    box-sizing: border-box;
+    align-self: stretch;
+
+    /* Fondo verde y recuadro independiente para cada tarjeta */
+    background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius-card);
-    background: var(--bg-card);
 }
 
 .camera-panel {
@@ -806,6 +812,24 @@ a {
     gap: 0.65rem;
     margin-top: 1.3rem;
 }
+.camera-actions__buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.camera-button--secondary {
+    background: transparent;
+    color: var(--text-white);
+    border: 1px solid var(--accent);
+}
+
+.camera-button--secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
 
 .camera-button {
     min-width: 230px;
@@ -1519,7 +1543,8 @@ a {
     }
 
     .camera-layout {
-        grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.8fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 24px;
     }
 
     .camera-panel,
@@ -1647,7 +1672,8 @@ a {
     }
 
     .camera-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
     }
 
     .camera-panel,
